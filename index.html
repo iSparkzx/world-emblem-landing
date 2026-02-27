@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Emblem International | Custom Patches & Emblems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0a0e14;
+  --bg-card: #0d1117;
+  --border: #1e2a3a;
+  --cyan: #22d3ee;
+  --blue: #3b82f6;
+  --text: #f1f5f9;
+  --text-dim: #94a3b8;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* Hero Section */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('hero.png') center/cover no-repeat;
+  opacity: 0.4;
+}
+
+.hero-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(10,14,20,0.95) 0%, rgba(10,14,20,0.7) 50%, rgba(10,14,20,0.9) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.hero-text h1 {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  letter-spacing: -2px;
+}
+
+.hero-text h1 span {
+  background: linear-gradient(135deg, var(--cyan), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-text p {
+  font-size: 20px;
+  color: var(--text-dim);
+  margin-bottom: 32px;
+  max-width: 500px;
+}
+
+.stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 48px;
+}
+
+.stat-item {
+  text-align: left;
+}
+
+.stat-value {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--cyan);
+}
+
+.stat-label {
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+/* Lead Form */
+.lead-form-container {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 40px;
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.form-header h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.form-header p {
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.lead-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  color: var(--text);
+  font-size: 15px;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.1);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #475569;
+}
+
+.form-group select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, var(--cyan), var(--blue));
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  padding: 16px 32px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 8px;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(34, 211, 238, 0.3);
+}
+
+.form-footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+/* Trust Badges */
+.trust-section {
+  padding: 80px 24px;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+}
+
+.trust-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.trust-content h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 40px;
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 48px;
+}
+
+.trust-item {
+  text-align: center;
+}
+
+.trust-value {
+  font-size: 42px;
+  font-weight: 800;
+  color: var(--cyan);
+  margin-bottom: 8px;
+}
+
+.trust-label {
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+/* Features */
+.features-section {
+  padding: 100px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.features-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.features-header h2 {
+  font-size: 40px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.features-header p {
+  color: var(--text-dim);
+  font-size: 18px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.feature-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  transition: all 0.3s;
+}
+
+.feature-card:hover {
+  border-color: var(--cyan);
+  transform: translateY(-4px);
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(59, 130, 246, 0.2));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: var(--cyan);
+}
+
+.feature-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.feature-card p {
+  color: var(--text-dim);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* CTA Section */
+.cta-section {
+  padding: 100px 24px;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.1), rgba(59, 130, 246, 0.1));
+  text-align: center;
+}
+
+.cta-content {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.cta-content h2 {
+  font-size: 40px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.cta-content p {
+  color: var(--text-dim);
+  font-size: 18px;
+  margin-bottom: 32px;
+}
+
+.cta-btn {
+  display: inline-block;
+  background: var(--cyan);
+  color: #000;
+  padding: 18px 48px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(34, 211, 238, 0.3);
+}
+
+/* Footer */
+.footer {
+  padding: 40px 24px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    text-align: center;
+  }
+  
+  .hero-text h1 {
+    font-size: 42px;
+  }
+  
+  .hero-text p {
+    margin: 0 auto 32px;
+  }
+  
+  .stats {
+    justify-content: center;
+  }
+  
+  .trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-text h1 {
+    font-size: 32px;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .stats {
+    flex-direction: column;
+    gap: 24px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-gradient"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1>Premium Custom <span>Patches & Emblems</span> at Scale</h1>
+      <p>The world's largest patch manufacturer. 30+ years of excellence, 24-hour turnaround, and unmatched quality for uniforms, apparel, and branding.</p>
+      
+      <div class="stats">
+        <div class="stat-item">
+          <div class="stat-value">250M+</div>
+          <div class="stat-label">Patches Per Year</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">24hr</div>
+          <div class="stat-label">Turnaround</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">9</div>
+          <div class="stat-label">Global Facilities</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="lead-form-container">
+      <div class="form-header">
+        <h2>Get a Free Quote</h2>
+        <p>Tell us about your project and we'll respond within 2 hours</p>
+      </div>
+      
+      <form class="lead-form" id="leadForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" name="firstName" placeholder="John" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" name="lastName" placeholder="Smith" required>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label>Business Email *</label>
+          <input type="email" name="email" placeholder="john@company.com" required>
+        </div>
+        
+        <div class="form-group">
+          <label>Company Name *</label>
+          <input type="text" name="company" placeholder="Company Inc." required>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" name="phone" placeholder="(555) 123-4567">
+          </div>
+          <div class="form-group">
+            <label>Estimated Annual Volume</label>
+            <select name="volume">
+              <option value="">Select volume...</option>
+              <option value="under-5k">Under $5,000</option>
+              <option value="5k-25k">$5,000 - $25,000</option>
+              <option value="25k-100k">$25,000 - $100,000</option>
+              <option value="100k-500k">$100,000 - $500,000</option>
+              <option value="500k+">$500,000+</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label>Industry</label>
+          <select name="industry">
+            <option value="">Select industry...</option>
+            <option value="uniform-distributor">Uniform Distributor</option>
+            <option value="apparel-decorator">Apparel Decorator</option>
+            <option value="screen-printer">Screen Printer / Embroidery Shop</option>
+            <option value="promo-products">Promotional Products</option>
+            <option value="fire-ems-police">Fire / EMS / Police</option>
+            <option value="military">Military / Government</option>
+            <option value="corporate">Corporate Apparel</option>
+            <option value="sports-teamwear">Sports / Teamwear</option>
+            <option value="fashion">Fashion / Retail</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label>Tell us about your project</label>
+          <textarea name="message" rows="3" placeholder="Patch types, quantities, timeline..."></textarea>
+        </div>
+        
+        <button type="submit" class="submit-btn">Get My Free Quote</button>
+        
+        <div class="form-footer">
+          By submitting, you agree to receive communications from World Emblem.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Trust Section -->
+<section class="trust-section">
+  <div class="trust-content">
+    <h3>Trusted by Industry Leaders Worldwide</h3>
+    <div class="trust-grid">
+      <div class="trust-item">
+        <div class="trust-value">30+</div>
+        <div class="trust-label">Years in Business</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-value">4,250</div>
+        <div class="trust-label">Embroidery Heads</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-value">14</div>
+        <div class="trust-label">Patents Held</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-value">1,200+</div>
+        <div class="trust-label">Team Members</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+  <div class="features-header">
+    <h2>Why World Emblem?</h2>
+    <p>Industry-leading technology, unmatched turnaround times, and a commitment to quality that's earned us the trust of global brands.</p>
+  </div>
+  
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h3>24-Hour Turnaround</h3>
+      <p>Need it fast? Our North American facilities enable same-day production and next-day delivery for qualifying orders.</p>
+    </div>
+    
+    <div class="feature-card">
+      <div class="feature-icon">🎯</div>
+      <h3>Patented Technology</h3>
+      <p>FlexStyle, PV+, and other proprietary technologies deliver results you can't get anywhere else.</p>
+    </div>
+    
+    <div class="feature-card">
+      <div class="feature-icon">🌎</div>
+      <h3>Made in North America</h3>
+      <p>No tariff concerns. Our USA, Canada, and Mexico facilities ensure reliable, compliant supply chains.</p>
+    </div>
+    
+    <div class="feature-card">
+      <div class="feature-icon">📦</div>
+      <h3>Scale & Capacity</h3>
+      <p>250 million patches per year across 1 million sq ft of manufacturing space. We handle orders of any size.</p>
+    </div>
+    
+    <div class="feature-card">
+      <div class="feature-icon">🔧</div>
+      <h3>Full Customization</h3>
+      <p>Embroidered, woven, PVC, leather, chenille, transfers — whatever your vision, we bring it to life.</p>
+    </div>
+    
+    <div class="feature-card">
+      <div class="feature-icon">🤝</div>
+      <h3>Dedicated Support</h3>
+      <p>U.S.-based customer service, dedicated account managers, and expert digitizing support included.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="cta-content">
+    <h2>Ready to Elevate Your Brand?</h2>
+    <p>Join thousands of businesses who trust World Emblem for their custom patch and emblem needs. Get started with a free quote today.</p>
+    <a href="#" class="cta-btn" onclick="document.querySelector('.lead-form-container').scrollIntoView({behavior: 'smooth'}); return false;">Request Free Quote</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <p>&copy; 2026 World Emblem International. All rights reserved.</p>
+</footer>
+
+<script>
+document.getElementById('leadForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  // Form submission logic would go here
+  alert('Thank you! We will contact you within 2 hours.');
+});
+</script>
+
+</body>
+</html>
